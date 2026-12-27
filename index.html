@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LocalAI Compass — Know your hardware. Discover your AI.</title>
+  <meta name="description" content="LocalAI Compass scans your computer, checks which local LLMs actually fit, ranks them for your workload and benchmarks them. No account, no cloud, no telemetry." />
+  <meta name="theme-color" content="#05070f" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-aurora bg-aurora-a" aria-hidden="true"></div>
+  <div class="bg-aurora bg-aurora-b" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="LocalAI Compass home">
+      <span class="brand-mark"><img src="assets/icon.png" alt="" width="28" height="28" /></span>
+      <span class="brand-text">LocalAI Compass</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#download">Download</a>
+    </nav>
+    <a class="btn btn-small btn-primary" href="#download">Get the app</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Private by design · Local-first</span>
+        <h1 id="hero-title">Know your hardware.<br /><span class="grad">Discover your AI.</span></h1>
+        <p class="lede">
+          LocalAI Compass scans your computer, finds which open-weight models actually fit,
+          ranks them for your workload and benchmarks them locally. No account. No cloud. No telemetry.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-glow" href="https://github.com/ErdalBirinci/localai-compass-site/releases/download/v0.1.0/LocalAI-Compass_0.1.0_x64-setup.exe" download>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn btn-ghost" href="#download">All downloads</a>
+        </div>
+        <ul class="hero-meta" aria-label="Release facts">
+          <li>v0.1.0</li>
+          <li>Windows · Linux · macOS</li>
+          <li>28 MB</li>
+          <li>Free</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage reveal" id="stage" aria-hidden="true">
+        <div class="stage-glow"></div>
+        <canvas id="orb-canvas"></canvas>
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+        <div class="orbit orbit-c"></div>
+        <div class="chip chip-1" data-depth="22">
+          <span class="chip-dot dot-cyan"></span>
+          <div><strong>Deep Scan</strong><small>Profile saved · high confidence</small></div>
+        </div>
+        <div class="chip chip-2" data-depth="14">
+          <span class="chip-dot dot-violet"></span>
+          <div><strong>Vulkan detected</strong><small>Radeon 8060S · local GPU</small></div>
+        </div>
+        <div class="chip chip-3" data-depth="18">
+          <span class="chip-dot dot-emerald"></span>
+          <div><strong>Ollama ready</strong><small>Install after your confirmation</small></div>
+        </div>
+        <div class="chip chip-4" data-depth="10">
+          <span class="chip-dot dot-blue"></span>
+          <div><strong>Stays on this PC</strong><small>Local SQLite · 0 telemetry</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stat-band reveal" aria-label="Highlights">
+      <div class="stat"><strong>100%</strong><span>local data storage</span></div>
+      <div class="stat"><strong>0</strong><span>telemetry and tracking</span></div>
+      <div class="stat"><strong>30</strong><span>curated open-weight models</span></div>
+      <div class="stat"><strong>3</strong><span>ways to scan your hardware</span></div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <span class="kicker">Capabilities</span>
+        <h2>Everything you need to run local AI with confidence.</h2>
+        <p>Honest measurements, transparent scoring and a clear answer for your exact machine.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card card-wide tilt reveal">
+          <div class="card-icon icon-blue">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
+          </div>
+          <h3>Deep Scan your machine</h3>
+          <p>Reads CPU, RAM, GPU and VRAM, acceleration backends, OS and real free disk space from a local service. Every field shows its source and confidence. Quick Scan and manual entry stay available.</p>
+          <div class="card-rows">
+            <span><i class="tick"></i> CPU model and core counts</span>
+            <span><i class="tick"></i> GPU, VRAM and Vulkan check</span>
+            <span><i class="tick"></i> Available RAM and free storage</span>
+          </div>
+        </article>
+
+        <article class="card tilt reveal">
+          <div class="card-icon icon-violet">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5" transform="translate(0 -1)"/></svg>
+          </div>
+          <h3>Honest compatibility</h3>
+          <p>Fit tiers use available RAM, VRAM, quantization, context length and CPU offload. Tight fits are labelled, not hidden.</p>
+        </article>
+
+        <article class="card tilt reveal">
+          <div class="card-icon icon-cyan">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          </div>
+          <h3>Explainable rankings</h3>
+          <p>Pick workloads and priorities. Recommendations show the reasons and scores behind each result.</p>
+        </article>
+
+        <article class="card tilt reveal">
+          <div class="card-icon icon-emerald">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Real local benchmarks</h3>
+          <p>Measure tokens per second and time to first token on your own hardware. NVIDIA and AMD GPU load is optional.</p>
+        </article>
+
+        <article class="card tilt reveal">
+          <div class="card-icon icon-blue">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>Confirmed Ollama installs</h3>
+          <p>Pull a model only after you confirm. Progress and verification are saved locally; LM Studio and llama.cpp are detected.</p>
+        </article>
+
+        <article class="card card-full card-privacy tilt reveal">
+          <div class="card-icon icon-emerald">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Private by architecture</h3>
+          <p>Hardware profiles, benchmarks and installation history live in a local SQLite database. The app talks to the network only for an explicit catalog sync or a model download.</p>
+          <div class="card-tags">
+            <span>No account</span><span>No cloud backend</span><span>No telemetry</span><span>127.0.0.1 only</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="section-head reveal">
+        <span class="kicker">How it works</span>
+        <h2>Three steps from unknowns to the right model.</h2>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-num">01</span>
+          <h3>Scan</h3>
+          <p>Run Deep Scan on your computer. Review the detected CPU, memory, GPU and acceleration backend — with confidence for every field.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-num">02</span>
+          <h3>Match</h3>
+          <p>Choose your workloads. Compare fit, context, quality and speed estimates side by side, then open ranked recommendations.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-num">03</span>
+          <h3>Run</h3>
+          <p>Benchmark a model locally or install it with Ollama after explicit confirmation. Results stay in your local history.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="privacy-panel reveal">
+        <div class="privacy-copy">
+          <span class="kicker">Your machine, your data</span>
+          <h2>Built for offline-first AI.</h2>
+          <p>LocalAI Compass runs a local companion service on <code>127.0.0.1</code>. Hardware facts never leave your computer. Outbound access happens only when you start a catalog sync or a model download.</p>
+          <ul class="privacy-list">
+            <li><i class="tick"></i> Local SQLite database for profiles, benchmarks and install history</li>
+            <li><i class="tick"></i> No registration, cloud account or API key</li>
+            <li><i class="tick"></i> Loopback-only server with cross-site write protection</li>
+            <li><i class="tick"></i> Open, transparent compatibility and recommendation rules</li>
+          </ul>
+        </div>
+        <div class="privacy-visual" aria-hidden="true">
+          <div class="vault-ring ring-1"></div>
+          <div class="vault-ring ring-2"></div>
+          <div class="vault-core">
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section download-section" id="download">
+      <div class="download-card reveal">
+        <div class="download-copy">
+          <span class="kicker">Download</span>
+          <h2>Get LocalAI Compass.</h2>
+          <p>Choose the native desktop app for Windows, Linux or macOS, the Android or iOS app with a fully offline on-device engine, the portable bundle for other setups, or the Chrome extension that opens the same app in a browser tab. Version 0.1.0.</p>
+          <ul class="download-facts">
+            <li>Android app · signed APK · fully offline, works without a backend</li>
+            <li>iOS app · unsigned IPA · sideload with your own Apple ID</li>
+            <li>Windows 10 / 11 · 64-bit (x64) desktop app</li>
+            <li>Linux desktop app · .deb and .AppImage for x64 distributions</li>
+            <li>macOS desktop app · .dmg for Apple Silicon and Intel Macs</li>
+            <li>Portable Linux &amp; macOS bundle · Python 3.11+ · runs the full app in your browser</li>
+            <li>Chrome extension (Manifest V3) for Chrome, Edge and Brave on every desktop OS</li>
+            <li>The extension uses the local backend on port 8000; start the app first</li>
+            <li>Works without an internet connection for scans and recommendations</li>
+          </ul>
+        </div>
+        <div class="download-options">
+          <a class="download-item" href="https://github.com/ErdalBirinci/localai-compass-site/releases/download/v0.1.0/LocalAI-Compass_0.1.0_android-universal.apk" download>
+            <span class="download-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+            </span>
+            <span class="download-info">
+              <strong>Android app · APK</strong>
+              <small>.apk · 21 MB · signed · arm64 + x86_64 · Android 7.0+</small>
+            </span>
+            <span class="download-cta">Download</span>
+          </a>
+          <a class="download-item" href="https://github.com/ErdalBirinci/localai-compass-site/releases/download/v0.1.0/LocalAI-Compass_0.1.0_ios-unsigned.ipa" download>
+            <span class="download-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+            </span>
+            <span class="download-info">
+              <strong>iOS app · unsigned IPA</strong>
+              <small>.ipa · 2.6 MB · sideload with Sideloadly or AltStore · iOS 15+</small>
+            </span>
+            <span class="download-cta">Download</span>
+          </a>
+          <a class="download-item primary" href="https://github.com/ErdalBirinci/localai-compass-site/releases/download/v0.1.0/LocalAI-Compass_0.1.0_x64-setup.exe" download>
+            <span class="download-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </span>
+            <span class="download-info">
+              <strong>Windows installer</strong>
+              <small>.exe · 28 MB · recommended</small>
+            </span>
+            <span class="download-cta">Download</span>
+          </a>
+          <a class="download-item" href="https://github.com/ErdalBirinci/localai-compass-site/releases/download/v0.1.0/LocalAI-Compass_0.1.0_x64_en-US.msi" download>
+            <span class="download-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </span>
+            <span class="download-info">
+              <strong>MSI package</strong>
+              <small>.msi · 29 MB · for managed installs</small>
+            </span>
+            <span class="download-cta">Download</span>
+          </a>
+          <a class="download-item" href="https://github.com/ErdalBirinci/localai-compass-site/releases/download/v0.1.0/LocalAI-Compass_0.1.0_amd64.deb" download>
+            <span class="download-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </span>
+            <span class="download-info">
+              <strong>Linux .deb package</strong>
+              <small>.deb · 48 MB · Debian, Ubuntu, Mint (x64)</small>
+            </span>
+            <span class="download-cta">Download</span>
+          </a>
+          <a class="download-item" href="https://github.com/ErdalBirinci/localai-compass-site/releases/download/v0.1.0/LocalAI-Compass_0.1.0_amd64.AppImage" download>
+            <span class="download-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </span>
+            <span class="download-info">
+              <strong>Linux AppImage</strong>
+              <small>.AppImage · 123 MB · any x64 distribution</small>
+            </span>
+            <span class="download-cta">Download</span>
+          </a>
+          <a class="download-item" href="https://github.com/ErdalBirinci/localai-compass-site/releases/download/v0.1.0/LocalAI-Compass_0.1.0_aarch64.dmg" download>
+            <span class="download-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
+            </span>
+            <span class="download-info">
+              <strong>macOS Apple Silicon</strong>
+              <small>.dmg · 27 MB · M1, M2, M3, M4 Macs</small>
+            </span>
+            <span class="download-cta">Download</span>
+          </a>
+          <a class="download-item" href="https://github.com/ErdalBirinci/localai-compass-site/releases/download/v0.1.0/LocalAI-Compass_0.1.0_x64.dmg" download>
+            <span class="download-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
+            </span>
+            <span class="download-info">
+              <strong>macOS Intel</strong>
+              <small>.dmg · 27 MB · Intel x64 Macs</small>
+            </span>
+            <span class="download-cta">Download</span>
+          </a>
+          <a class="download-item" href="https://github.com/ErdalBirinci/localai-compass-site/releases/download/v0.1.0/LocalAI-Compass-Chrome-Extension-0.1.0.zip" download>
+            <span class="download-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6a1 1 0 0 1 1 1v2a2 2 0 1 0 4 0V5a2 2 0 0 1 2 2v4h-2a2 2 0 1 0 0 4h2v4a2 2 0 0 1-2 2h-4v-2a2 2 0 1 0-4 0v2H8a2 2 0 0 1-2-2v-3H4a2 2 0 1 0 0-4h2V7a2 2 0 0 1 2-2V4a1 1 0 0 1 1-1Z"/></svg>
+            </span>
+            <span class="download-info">
+              <strong>Chrome extension</strong>
+              <small>.zip · 550 KB · Manifest V3</small>
+            </span>
+            <span class="download-cta">Download</span>
+          </a>
+          <a class="download-item" href="https://github.com/ErdalBirinci/localai-compass-site/releases/download/v0.1.0/LocalAI-Compass-0.1.0-linux-macos.tar.gz" download>
+            <span class="download-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3"/><path d="M13 15h5"/></svg>
+            </span>
+            <span class="download-info">
+              <strong>Linux &amp; macOS bundle</strong>
+              <small>.tar.gz · 0.6 MB · Python 3.11+</small>
+            </span>
+            <span class="download-cta">Download</span>
+          </a>
+          <p class="download-note">
+            <strong>Android setup:</strong> copy the .apk to your phone (Android 7.0 or newer), open it and allow
+            <strong>Install unknown apps</strong> for your file manager or browser when asked. The APK is signed
+            with the project's own release key. The Android app runs fully offline: no backend, no account and no
+            network requests.
+          </p>
+          <p class="download-note">
+            <strong>iOS setup:</strong> the .ipa is unsigned and cannot be installed by itself. Use a sideloading
+            tool such as <strong>Sideloadly</strong> or <strong>AltStore</strong> on a Mac or Windows PC to sign it
+            with your own Apple ID and install it on your iPhone or iPad (iOS 15 or newer). No App Store or paid
+            developer account is needed. The iOS app runs fully offline: no backend, no account and no network requests.
+          </p>
+          <p class="download-note">
+            <strong>Mobile app scope:</strong> the offline engine includes the full catalog snapshot, hardware
+            compatibility calculator, quantization advisor, recommendations, capability report and comparison.
+            Deep Scan, the Ollama benchmark runner and local model installation are desktop-only and are labelled
+            as such in the mobile app.
+          </p>
+          <p class="download-note">
+            The desktop installers are not code-signed yet. Windows SmartScreen may ask for confirmation:
+            choose <strong>More info</strong> then <strong>Run anyway</strong>. On macOS, right-click the app
+            and choose <strong>Open</strong> the first time. The app has no auto-update, so download a new
+            build to upgrade.
+          </p>
+          <p class="download-note">
+            <strong>Linux setup:</strong> install the .deb with
+            <strong>sudo apt install ./LocalAI-Compass_0.1.0_amd64.deb</strong>, or make the AppImage
+            executable (<strong>chmod +x</strong>) and run it. The app starts its local backend on
+            <strong>http://127.0.0.1:8000</strong>.
+          </p>
+          <p class="download-note">
+            <strong>macOS setup:</strong> open the .dmg and drag LocalAI Compass to Applications.
+            The app is not notarized yet; right-click it and choose <strong>Open</strong> the first time.
+          </p>
+          <p class="download-note">
+            <strong>Chrome extension setup:</strong> unzip the folder, open <strong>chrome://extensions</strong>,
+            turn on <strong>Developer mode</strong>, choose <strong>Load unpacked</strong> and select the unzipped folder.
+            Then open the LocalAI Compass icon in the toolbar. Start the desktop app first so the local
+            backend answers on port 8000.
+          </p>
+          <p class="download-note">
+            <strong>Portable bundle setup:</strong> extract the archive, then run <strong>./start.sh</strong>
+            in Terminal (or double-click <strong>start.command</strong> on macOS). Python 3.11+ is required
+            (on Debian/Ubuntu install it with <strong>sudo apt install python3-venv python3.12-venv</strong> if needed);
+            the first run installs the backend packages into a local virtual environment and opens
+            <strong>http://127.0.0.1:8000</strong>. Use this bundle if the native package does not fit your
+            distribution or Python setup.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-mark"><img src="assets/icon.png" alt="" width="24" height="24" /></span>
+      <div>
+        <strong>LocalAI Compass</strong>
+        <small>Know your hardware. Discover your AI.</small>
+      </div>
+    </div>
+    <p class="footer-note">v0.1.0 MVP · Runs locally on 127.0.0.1 · No account, no telemetry.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
