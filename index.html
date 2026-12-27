@@ -143,7 +143,7 @@
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
           <h3>Private by architecture</h3>
-          <p>Hardware profiles, benchmarks and installation history live in a local SQLite database. The app talks to the network only for an explicit catalog sync or a model download.</p>
+          <p>Hardware profiles, benchmarks and installation history live in a local SQLite database. The app talks to the network only for an explicit catalog sync, a model download or a manual update check.</p>
           <div class="card-tags">
             <span>No account</span><span>No cloud backend</span><span>No telemetry</span><span>127.0.0.1 only</span>
           </div>
@@ -338,8 +338,7 @@
           <p class="download-note">
             The desktop installers are not code-signed yet. Windows SmartScreen may ask for confirmation:
             choose <strong>More info</strong> then <strong>Run anyway</strong>. On macOS, right-click the app
-            and choose <strong>Open</strong> the first time. The app has no auto-update, so download a new
-            build to upgrade.
+            and choose <strong>Open</strong> the first time. The desktop app has an in-app update check (sidebar footer, or Menu drawer on small windows); until a signed update release is published, download a new build to upgrade.
           </p>
           <p class="download-note">
             <strong>Linux setup:</strong> install the .deb with
